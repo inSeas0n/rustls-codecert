@@ -93,7 +93,8 @@ def test_upstream_pin_matches_live_rustls() -> None:
         assert len(digest) == 64 and re.fullmatch(r"[0-9a-f]{64}", digest)
         live_path = UPSTREAM_DIR / rel
         assert live_path.exists(), f"missing pinned upstream file: {rel}"
-        assert _sha256(live_path) == digest, f"SHA-256 mismatch on {rel}"
+        lf_digest = hashlib.sha256(live_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        assert lf_digest == digest, f"SHA-256 mismatch on {rel}"
 
 
 def test_lean_build_challenge_and_verify_axioms() -> None:

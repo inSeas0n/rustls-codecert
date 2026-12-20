@@ -10,64 +10,65 @@
   "local_path": "third_party/rustls",
   "target_files": {
     "rustls/src/msgs/deframer/handshake.rs": {
-      "sha256": "cdb684fd4a3afc6d0df8afd0624198d08fcf2553c442dcd59dc7a70df3544d01",
-      "bytes": 18093
+      "sha256": "8b72e2864ef0de161b47c23c1c7bd50d4d39c2354813be920af66f13139b638d",
+      "bytes": 17568
     },
     "rustls/src/msgs/deframer/mod.rs": {
-      "sha256": "16898c282877e8471e3bfab4473f33c094e3bcf93d6dc7e292e82a9121383fef",
-      "bytes": 7679
+      "sha256": "bab59c49aa59b4d44e49928ab3aa6b58a5d167412585017bdae88cd32ce23847",
+      "bytes": 7441
     },
     "rustls/src/conn.rs": {
-      "sha256": "1571446d413f8c765a05935bc2bc3760558d65f030fd6f4974a77bdb92ac1f88",
-      "bytes": 53271
+      "sha256": "e752841769ddc4b9581e500ae901e3fe761463a35a267fe5c537b390f399ddef",
+      "bytes": 51928
     },
     "rustls/src/conn/unbuffered.rs": {
-      "sha256": "9a3f3314e15e1cac90c1ce8c34387a27b123cd8d17e2288c9c2ee036cd96c338",
-      "bytes": 22233
+      "sha256": "b8ce65bf1b2fb4067f2ab9d5e417189989d125e20dd1d0ab7a5ff6d32730f3c7",
+      "bytes": 21609
     },
     "rustls/src/common_state.rs": {
-      "sha256": "729dc091a44d249df554a73e5330f14220edd37e4bb82639024576857f2bb589",
-      "bytes": 41870
+      "sha256": "bec621395a64bbc3caecabb521ff6921e4f7818b4e7a35ec50fdce64847c400b",
+      "bytes": 40718
     },
     "rustls/src/client/tls13.rs": {
-      "sha256": "66a53f67f6cb579129d5aef457a9b0af896a6b4643059f1af6214c9be40d0cd8",
-      "bytes": 63285
+      "sha256": "996b16f89efee43f3f2cf35b2a4efcec20f57cac6d0d6bf3ec01e5d9266d057f",
+      "bytes": 61474
     },
     "rustls/src/client/handy.rs": {
-      "sha256": "24582c1aa2c124aaec2c4c020313d9938a18e2cd0ba4514014782cc078173fa7",
-      "bytes": 18435
+      "sha256": "92ed69e812dffa183ffaaba5f0dfd11abff2bd71b953ce5b3f8680d063f3d114",
+      "bytes": 17908
     },
     "rustls/src/compress.rs": {
-      "sha256": "75f1382e602d2f49c4b014e84a8cf4de1a68967550586b71c7215d84f944a8d2",
-      "bytes": 25104
+      "sha256": "c886ac583015ee53dccbbdc7958ad63d16ff276b8f2afc56011c282d16e2b438",
+      "bytes": 24379
     },
     "rustls/src/msgs/persist.rs": {
-      "sha256": "b012a696f335d56df76cac147c486357244a5e85ee39568bf91e29624f60d73c",
-      "bytes": 17624
+      "sha256": "2d88c8855a11c6ced38f4688da8cc772c2c41f84a165ba77c9f8bde30ff96891",
+      "bytes": 17056
     },
     "rustls/src/record_layer.rs": {
-      "sha256": "1929cc5626ae5e7e06b5839540cc78d926990a3edee4bc78d74513c201ff86cd",
-      "bytes": 12971
+      "sha256": "949fa2a34f9ec44c6fe074adc035c1c09398126131fedd155fac856a703af412",
+      "bytes": 12613
     },
     "rustls/src/tls13/key_schedule.rs": {
-      "sha256": "1089db63e089986c7e9983dc200bfb86e09bf9d2ba154745bfd83f8d5a460426",
-      "bytes": 43744
+      "sha256": "58a1c9c2d9352492eeadacefa9546c6bd641db6a99a7cec944d8a2e33015cc85",
+      "bytes": 42433
     },
     "rustls/src/server/hs.rs": {
-      "sha256": "5b80499125c2bd23a9547b4bfa74e52df77bc85a44b824910cea66781e40f35f",
-      "bytes": 30702
+      "sha256": "54e7bacf7c0ed8f548e45a338f4fcccb462a1809ed81097e2769319c9ce184d9",
+      "bytes": 29906
     },
     "rustls/src/server/tls13.rs": {
-      "sha256": "76595775c50054c7fb542b5a8180c228b3cd794215dd745d47176b972944ed29",
-      "bytes": 57730
+      "sha256": "9fddba3e4f4e4230c960cf70ff5d76a162b7541a4cb7f13ab82eb071296e6532",
+      "bytes": 56143
     },
     "rustls/src/msgs/message/inbound.rs": {
-      "sha256": "50b357c9d9d783d57624006881f3b07d87c566aed5949e3c2692c76fec3a4494",
-      "bytes": 5768
+      "sha256": "fabb29f7bc17a3098583a7d76fcf73515ea164943301714776aa0c794c712525",
+      "bytes": 5598
     },
     "rustls/src/quic.rs": {
-      "sha256": "43da7ffc1776f52d2e624e2326b0023fdc2ea3c9a0b76156af5accdc0b764fd9",
-      "bytes": 39179
+      "sha256": "9af65ea7ff5e6dc49dd54e2cd4e7c10bb2c271dfb8f1ba5273ac9acddd330ec9",
+      "bytes": 38088
     }
-  }
+  },
+  "line_endings": "LF_CANONICAL"
 }

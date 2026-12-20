@@ -25,6 +25,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://github.com/inSeas0n/rustls-codecert",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
       "identifier": "https://jordanendres.com",
       "relation": "isDocumentedBy",
       "scheme": "url"

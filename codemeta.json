@@ -34,5 +34,7 @@
     "ConstellationCore",
     "Palomar"
   ],
-  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib) real-code formal verification and BugInjection disproof suite for rustls/rustls v/0.23.49 (RFC 9846 TLS 1.3; 64/64 live golden vectors; project-owned Tier-1 0.6176% = 34 / 5,505 LOC; full 5-strata repo 7,143 LOC incl. 1,638 LOC vendored ConstellationCoreSingle.lean; 5/5 Palomar kernels). Independent research by Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio."
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib) real-code formal verification and BugInjection disproof suite for rustls/rustls v/0.23.49 (RFC 9846 TLS 1.3; 64/64 live golden vectors; project-owned Tier-1 0.6176% = 34 / 5,505 LOC; full 5-strata repo 7,143 LOC incl. 1,638 LOC vendored ConstellationCoreSingle.lean; 5/5 Palomar kernels). Independent research by Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.",
+  "identifier": "https://doi.org/10.5281/zenodo.25451905",
+  "codeRepository": "https://github.com/inSeas0n/rustls-codecert"
 }

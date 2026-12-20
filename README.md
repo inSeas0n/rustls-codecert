@@ -12,6 +12,8 @@
 
 # RustlsCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for `rustls/rustls` (`v/0.23.49`, RFC 9846)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25451905.svg)](https://doi.org/10.5281/zenodo.25451905) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Palomar 5/5](https://img.shields.io/badge/Palomar-5%2F5%20Kernels-137333.svg)](comparator.json)
+
 Pure-`Init` Lean 4 (`v4.37.0`, `0` Mathlib, `0 sorry`) real-code formal verification of the deployed Rust TLS 1.3 state machine and record-security invariants in **`rustls/rustls`** (`v/0.23.49`, commit `b2228364e2f5165f81be82d9d1e8f871a22cf190`, `Apache-2.0 OR ISC OR MIT`), aligned with **IETF RFC 9846**, the `BugInjection/` non-vacuity pattern of `google-deepmind/code-verification`, and the Palomar `Challenge.lean` convention. First production consumer of bit-exact vendored [`ConstellationCoreSingle.lean`](lean/Vendor/ConstellationCoreSingle.lean) (`ConstellationCore` v1.0.0 `997e9c0`, SHA-256 `b17074225f7f...`, `0` edits).
 
 > **Live Audit & Release Status (`CLEAR FOR MANUAL PUBLIC RELEASE`):** All nine RFC 9846 security invariants (`S1`–`S9`) hold on `rustls v/0.23.49`. Our defensive live parity audit of `conn/unbuffered.rs`, `compress.rs` (`zlib-rs`), and `quic.rs` / `Tls13ClientSessionValue` (`live_rustls_audit.rs`) confirmed **0 unpatched exploitable defects** and documented two non-exploitable defense-in-depth parity notes in [`REPORT.md`](docs/REPORT.md). Strictly local-only (`0` upstream PRs, issues, or comments).

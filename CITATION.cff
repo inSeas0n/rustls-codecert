@@ -5,6 +5,15 @@ version: "1.0.0"
 date-released: "2026-12-20"
 license: "MIT"
 url: "https://jordanendres.com"
+repository-code: "https://github.com/inSeas0n/rustls-codecert"
+doi: "10.5281/zenodo.25451905"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25451905"
+    description: "Zenodo Version DOI (v1.0.0)"
+  - type: doi
+    value: "10.5281/zenodo.25451904"
+    description: "Zenodo Concept DOI (all versions)"
 authors:
   - family-names: "Endres"
     given-names: "Jordan D."

@@ -1,0 +1,26 @@
+{
+  "bug_id": "M1",
+  "category": "Mutants",
+  "title": "send_appdata_encrypt checks only first fragment sequence number instead of full batch limit",
+  "advisory_id": "commit:ab3ca337cc+9363630547+74343e7047",
+  "upstream_commit": "ab3ca337cc+9363630547+74343e7047",
+  "source_location": "rustls/src/common_state.rs:384-394",
+  "rust_target_files": [
+    "rustls/src/record_layer.rs",
+    "rustls/src/common_state.rs"
+  ],
+  "spec_predicate": "S7_AeadFragmentedSeqLimitSound",
+  "disproof_theorem": "BugInjection.Mutants.M1.disproof",
+  "nonvacuity_theorem": "BugInjection.Mutants.M1.nonvacuous",
+  "witness_token": "WITNESS_M1_AEAD_FRAGMENT_SEQ_EXHAUSTION",
+  "rust_test": "test_witness_m1_aead_fragment_seq_exhaustion",
+  "witness": {
+    "write_seq": 0,
+    "n_frags": 3,
+    "limit": 2
+  },
+  "expected_behavior": "check_pre_encrypt_action(last) rejects over-limit fragmented writes atomically with EncryptError and 0 partial records",
+  "mutant_behavior": "check_pre_encrypt_action(0) emits partial fragments up to limit before failing silently",
+  "patch": "patches/mutants/m1_drop_ab3ca337cc_aead_frag_precheck.diff",
+  "patch_sha256": "adb24c9b88478c302be6c28d7f40e4d077cb3774bd325b34f4150d39c7cef755"
+}

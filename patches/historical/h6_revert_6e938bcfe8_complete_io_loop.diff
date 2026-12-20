@@ -1,0 +1,12 @@
+diff --git a/rustls/src/conn.rs b/rustls/src/conn.rs
+--- a/rustls/src/conn.rs
++++ b/rustls/src/conn.rs
+@@ -730,7 +730,7 @@
+                 (_, true, false, _) => return Ok((rdlen, wrlen)),
+                 (_, _, _, Some((e, _))) if rdlen == 0 && wrlen == 0 => return Err(e),
+                 (_, false, _, _) => return Ok((rdlen, wrlen)),
+-                (true, true, true, _) => return Err(io::Error::from(io::ErrorKind::UnexpectedEof)),
++                // H6 historical bug (CVE-2024-32650): missing EOF+handshaking exit
+                 _ => {}
+             }
+         }

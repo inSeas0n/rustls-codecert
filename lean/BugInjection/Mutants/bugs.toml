@@ -1,0 +1,49 @@
+# Registry of Single-Guard Security Mutants on rustls/rustls v/0.23.49 (lean/BugInjection/Mutants/README.md).
+# Modeled on google-deepmind/code-verification BugInjection/*/bugs.toml.
+
+[base]
+rustls_repo = "https://github.com/rustls/rustls"
+rustls_tag = "v/0.23.49"
+rustls_commit = "b2228364e2f5165f81be82d9d1e8f871a22cf190"
+
+[[bug]]
+id = "M1"
+folder = "M1"
+title = "send_appdata_encrypt checks only first fragment sequence number instead of full batch limit"
+advisory_id = "commit:ab3ca337cc+9363630547+74343e7047"
+upstream_commit = "ab3ca337cc+9363630547+74343e7047"
+source_location = "rustls/src/common_state.rs:384-394"
+patch = "patches/mutants/m1_drop_ab3ca337cc_aead_frag_precheck.diff"
+patch_sha256 = "adb24c9b88478c302be6c28d7f40e4d077cb3774bd325b34f4150d39c7cef755"
+witness_token = "WITNESS_M1_AEAD_FRAGMENT_SEQ_EXHAUSTION"
+disproof_theorem = "BugInjection.Mutants.M1.disproof"
+nonvacuity_theorem = "BugInjection.Mutants.M1.nonvacuous"
+witness = "M1/witness.json"
+
+[[bug]]
+id = "M2"
+folder = "M2"
+title = "ExpectClientHello drops post-HRR TLS 1.2 lockout and cipher-suite consistency lock (RFC 9846 s4.2.4)"
+advisory_id = "commit:e553a7a70f+185a063b5f+9fafe6dd0c"
+upstream_commit = "e553a7a70f+185a063b5f+9fafe6dd0c"
+source_location = "rustls/src/server/hs.rs:355-358,476-487"
+patch = "patches/mutants/m2_drop_e553a7a70f_post_hrr_lock.diff"
+patch_sha256 = "098f4dab2435af366a8e97e8baa0de7eb7022133622d0445082db4e839b5606d"
+witness_token = "WITNESS_M2_POST_HRR_TLS12_CIPHER_DOWNGRADE"
+disproof_theorem = "BugInjection.Mutants.M2.disproof"
+nonvacuity_theorem = "BugInjection.Mutants.M2.nonvacuous"
+witness = "M2/witness.json"
+
+[[bug]]
+id = "M3"
+folder = "M3"
+title = "Protected TLS 1.3 ChangeCipherSpec rejection and first-PSK 0-RTT early-data guard omitted"
+advisory_id = "commit:fce9c85c15+5ed42b323d"
+upstream_commit = "fce9c85c15+5ed42b323d"
+source_location = "rustls/src/msgs/message/inbound.rs:77-79,rustls/src/server/tls13.rs:676"
+patch = "patches/mutants/m3_drop_fce9c85c15_protected_ccs_psk.diff"
+patch_sha256 = "939d3344520b14770c4ad343dd7bb825ee7131af4c3970bc1a382fb28009ad3a"
+witness_token = "WITNESS_M3_PROTECTED_CCS_AND_NONFIRST_PSK"
+disproof_theorem = "BugInjection.Mutants.M3.disproof"
+nonvacuity_theorem = "BugInjection.Mutants.M3.nonvacuous"
+witness = "M3/witness.json"

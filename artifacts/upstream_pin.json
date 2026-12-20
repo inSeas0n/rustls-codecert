@@ -1,0 +1,73 @@
+{
+  "schema_version": "upstream-pin-v1",
+  "upstream_repo": "https://github.com/rustls/rustls",
+  "tag": "v/0.23.49",
+  "version": "0.23.49",
+  "commit": "b2228364e2f5165f81be82d9d1e8f871a22cf190",
+  "commit_date": "2026-12-11",
+  "license": "Apache-2.0 OR ISC OR MIT",
+  "msrv": "1.71",
+  "local_path": "third_party/rustls",
+  "target_files": {
+    "rustls/src/msgs/deframer/handshake.rs": {
+      "sha256": "cdb684fd4a3afc6d0df8afd0624198d08fcf2553c442dcd59dc7a70df3544d01",
+      "bytes": 18093
+    },
+    "rustls/src/msgs/deframer/mod.rs": {
+      "sha256": "16898c282877e8471e3bfab4473f33c094e3bcf93d6dc7e292e82a9121383fef",
+      "bytes": 7679
+    },
+    "rustls/src/conn.rs": {
+      "sha256": "1571446d413f8c765a05935bc2bc3760558d65f030fd6f4974a77bdb92ac1f88",
+      "bytes": 53271
+    },
+    "rustls/src/conn/unbuffered.rs": {
+      "sha256": "9a3f3314e15e1cac90c1ce8c34387a27b123cd8d17e2288c9c2ee036cd96c338",
+      "bytes": 22233
+    },
+    "rustls/src/common_state.rs": {
+      "sha256": "729dc091a44d249df554a73e5330f14220edd37e4bb82639024576857f2bb589",
+      "bytes": 41870
+    },
+    "rustls/src/client/tls13.rs": {
+      "sha256": "66a53f67f6cb579129d5aef457a9b0af896a6b4643059f1af6214c9be40d0cd8",
+      "bytes": 63285
+    },
+    "rustls/src/client/handy.rs": {
+      "sha256": "24582c1aa2c124aaec2c4c020313d9938a18e2cd0ba4514014782cc078173fa7",
+      "bytes": 18435
+    },
+    "rustls/src/compress.rs": {
+      "sha256": "75f1382e602d2f49c4b014e84a8cf4de1a68967550586b71c7215d84f944a8d2",
+      "bytes": 25104
+    },
+    "rustls/src/msgs/persist.rs": {
+      "sha256": "b012a696f335d56df76cac147c486357244a5e85ee39568bf91e29624f60d73c",
+      "bytes": 17624
+    },
+    "rustls/src/record_layer.rs": {
+      "sha256": "1929cc5626ae5e7e06b5839540cc78d926990a3edee4bc78d74513c201ff86cd",
+      "bytes": 12971
+    },
+    "rustls/src/tls13/key_schedule.rs": {
+      "sha256": "1089db63e089986c7e9983dc200bfb86e09bf9d2ba154745bfd83f8d5a460426",
+      "bytes": 43744
+    },
+    "rustls/src/server/hs.rs": {
+      "sha256": "5b80499125c2bd23a9547b4bfa74e52df77bc85a44b824910cea66781e40f35f",
+      "bytes": 30702
+    },
+    "rustls/src/server/tls13.rs": {
+      "sha256": "76595775c50054c7fb542b5a8180c228b3cd794215dd745d47176b972944ed29",
+      "bytes": 57730
+    },
+    "rustls/src/msgs/message/inbound.rs": {
+      "sha256": "50b357c9d9d783d57624006881f3b07d87c566aed5949e3c2692c76fec3a4494",
+      "bytes": 5768
+    },
+    "rustls/src/quic.rs": {
+      "sha256": "43da7ffc1776f52d2e624e2326b0023fdc2ea3c9a0b76156af5accdc0b764fd9",
+      "bytes": 39179
+    }
+  }
+}

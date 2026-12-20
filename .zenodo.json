@@ -1,0 +1,38 @@
+{
+  "title": "RustlsCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for rustls/rustls (v/0.23.49, RFC 9846 TLS 1.3)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-20",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib) real-code formal verification of the deployed Rust TLS 1.3 state machine and record-security invariants in <code>rustls/rustls</code> (pinned read-only at tag <code>v/0.23.49</code>, commit <code>b2228364e2f5165f81be82d9d1e8f871a22cf190</code>, Apache-2.0 OR ISC OR MIT). First real-code production consumer of bit-exact vendored <code>ConstellationCoreSingle.lean</code> (<code>ConstellationCore</code> v1.0.0 <code>997e9c0</code>, SHA-256 <code>b17074225f7f1801c95fa673a6e5383490ef1e4df7ee68d5443efc2cff6737d0</code>, 0 edits), instantiating <code>TransSys</code>, <code>InvPreserved</code>, <code>inv_holds_all_reachable</code>, <code>EpochMono</code>, <code>epoch_no_rollback</code>, <code>addNoOverflowU64</code>, and <code>checkAll_sound</code> across all 5 RFC 9846 pillars (record epoch alignment, post-auth PQ hybrid <code>kx_hint</code> caching &amp; ECH rejection isolation, pre-auth Brotli window cap &amp; well-founded <code>complete_io</code> termination, session-secret <code>Debug</code> non-interference, and AEAD fragmented sequence pre-checks + post-HRR lock + protected CCS / first-PSK 0-RTT guards). Ships 47 positive Pure-<code>Init</code> Lean modules (46 project-owned + 1 vendored; 107/107 Lake jobs; 53 audited public theorems in <code>lean/VerifyAxioms.lean</code> with 0 <code>Classical.choice</code> on all 40 core <code>Proofs.*</code> theorems; 40 curated headline theorems restated and axiom-pinned in <code>lean/Challenge.lean</code>), an executable Lean-to-Rust golden-vector differential bridge (64/64 vectors verified live offline by a <code>#![forbid(unsafe_code)]</code> pure-Rust harness with zero <code>aws-lc-sys</code>/NASM, 13/13 tests pass), 10/10 failing negative controls, 9/9 <code>BugInjection/</code> machine-checked disproofs (6 Historical GHSAs/CVEs <code>H1</code>–<code>H6</code> + 3 Mutants <code>M1</code>–<code>M3</code>, 9/9 <code>PASS_BUG_CAUGHT</code> in isolated <code>TemporaryDirectory()</code> runs), Anti-Goodhart Dual TCB accounting (project-owned Tier-1 <code>0.6176%</code> = 34 / 5,505 LOC excluding vendored library; Tier-2 manual models 256 LOC; combined Tier-1 + Tier-2 <code>5.2679%</code> project-owned; exact 4-strata project sum 34 + 256 + 1,275 + 3,940 = 5,505 LOC; full 5-strata repo sum 5,505 + 1,638 vendored = 7,143 LOC, full-repo Tier-1 <code>0.4760%</code>), and a defensive live audit of <code>conn/unbuffered.rs</code>, <code>compress.rs</code> (<code>zlib-rs</code>), and <code>quic.rs</code> confirming 0 unpatched exploitable defects. All 40 curated theorems pass 5/5 independent Lean 4 kernels (<code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>, <code>con-leche</code>, <code>con-ron</code>).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon xHigh; all formal proofs, disproofs, and Rust checks were independently machine-verified. Not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Licensed MIT.</p>",
+  "keywords": [
+    "rustls",
+    "TLS 1.3",
+    "RFC 9846",
+    "Rust",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/rustls/rustls",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

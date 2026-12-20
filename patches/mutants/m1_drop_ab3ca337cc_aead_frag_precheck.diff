@@ -1,0 +1,15 @@
+diff --git a/rustls/src/common_state.rs b/rustls/src/common_state.rs
+--- a/rustls/src/common_state.rs
++++ b/rustls/src/common_state.rs
+@@ -381,8 +381,9 @@
+ 
+         // Check the record limit for the last fragment before encrypting any of them, so
+         // that a write crossing the limit is not sent in part.
+-        if let Some(last) = (iter.len() as u64).checked_sub(1) {
+-            if !self.check_pre_encrypt_action(last) {
++        // M1 security mutant: checks only first fragment (0) instead of last fragment
++        if let Some(_last) = (iter.len() as u64).checked_sub(1) {
++            if !self.check_pre_encrypt_action(0) {
+                 // RefreshOrClose sets `write_failed`; the Refuse action does
+                 // not, and preserves the historical silent drop.
+                 return if self.write_failed {

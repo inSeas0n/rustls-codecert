@@ -1,0 +1,40 @@
+diff --git a/rustls/src/server/hs.rs b/rustls/src/server/hs.rs
+--- a/rustls/src/server/hs.rs
++++ b/rustls/src/server/hs.rs
+@@ -352,10 +352,10 @@
+         let tls13_enabled = self
+             .config
+             .supports_version(ProtocolVersion::TLSv1_3, cx.common.protocol);
++        // M2 security mutant: omits post-HRR TLS 1.2 exclusion
+         let tls12_enabled = self
+             .config
+-            .supports_version(ProtocolVersion::TLSv1_2, cx.common.protocol)
+-            && !self.previous_hello.is_some();
++            .supports_version(ProtocolVersion::TLSv1_2, cx.common.protocol);
+ 
+         // Are we doing TLS1.3?
+         let version = if let Some(versions) = &client_hello.supported_versions {
+diff --git a/rustls/src/server/hs.rs b/rustls/src/server/hs.rs
+--- a/rustls/src/server/hs.rs
++++ b/rustls/src/server/hs.rs
+@@ -473,18 +473,8 @@
+ 
+         // RFC 9846 section 4.2.4: the server must negotiate the same cipher suite it
+         // named in its HelloRetryRequest
+-        if let Some(PreviousClientHello {
+-            suite: before_retry,
+-            ..
+-        }) = self.previous_hello
+-        {
+-            if before_retry != suite.suite() {
+-                return Err(cx.common.send_fatal_alert(
+-                    AlertDescription::IllegalParameter,
+-                    PeerMisbehaved::CipherSuiteDifferedOnRetry,
+-                ));
+-            }
+-        }
++        // M2 security mutant: omits post-HRR cipher suite consistency lock
++        let _ = &self.previous_hello;
+ 
+         debug!("decided upon suite {suite:?}");
+         cx.common.suite = Some(suite);

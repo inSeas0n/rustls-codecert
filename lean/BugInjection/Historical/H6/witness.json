@@ -1,0 +1,25 @@
+{
+  "bug_id": "H6",
+  "category": "Historical",
+  "title": "ConnectionCommon::complete_io infinite zero-progress spin on early close_notify followed by EOF",
+  "advisory_id": "CVE-2024-32650/GHSA-6g7w-8wpp-frhj",
+  "upstream_commit": "6e938bcfe8",
+  "source_location": "rustls/src/conn.rs:729-735",
+  "rust_target_files": [
+    "rustls/src/conn.rs"
+  ],
+  "spec_predicate": "S6_CompleteIoProgressSound",
+  "disproof_theorem": "BugInjection.Historical.H6.disproof",
+  "nonvacuity_theorem": "BugInjection.Historical.H6.nonvacuous",
+  "witness_token": "WITNESS_H6_COMPLETE_IO_INFINITE_LOOP",
+  "rust_test": "test_witness_h6_complete_io_infinite_loop",
+  "witness": {
+    "eof": true,
+    "alert_or_closed": true,
+    "buffered_bytes": 1
+  },
+  "expected_behavior": "complete_io exits immediately with io::ErrorKind::UnexpectedEof on (eof=true, handshaking=true)",
+  "mutant_behavior": "Removing (true, true, true, _) causes complete_io to spin forever with zero I/O progress",
+  "patch": "patches/historical/h6_revert_6e938bcfe8_complete_io_loop.diff",
+  "patch_sha256": "b7edd6c348aba00935bcd983811bc5f24d12f7de22db8caf12d9ec339385ab2d"
+}

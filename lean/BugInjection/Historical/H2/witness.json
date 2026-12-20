@@ -1,0 +1,25 @@
+{
+  "bug_id": "H2",
+  "category": "Historical",
+  "title": "handle_server_hello caches kx_hint prior to server authentication enabling PQ hybrid downgrade",
+  "advisory_id": "GHSA-w44r-93j7-qv28",
+  "upstream_commit": "f04804fa13",
+  "source_location": "rustls/src/client/tls13.rs:1517-1522",
+  "rust_target_files": [
+    "rustls/src/client/tls13.rs"
+  ],
+  "spec_predicate": "S2_PostAuthKxHintSound",
+  "disproof_theorem": "BugInjection.Historical.H2.disproof",
+  "nonvacuity_theorem": "BugInjection.Historical.H2.nonvacuous",
+  "witness_token": "WITNESS_H2_UNAUTH_KX_HINT_PQ_DOWNGRADE",
+  "rust_test": "test_witness_h2_unauth_kx_hint_pq_downgrade",
+  "witness": {
+    "server_authenticated": false,
+    "offered_pq": "X25519MLKEM768",
+    "injected_group": "X25519"
+  },
+  "expected_behavior": "set_kx_hint is called exclusively after Certificate, CertificateVerify, and Finished verification",
+  "mutant_behavior": "Unauthenticated ServerHello persists X25519 kx_hint and downgrades future ClientHellos from X25519MLKEM768",
+  "patch": "patches/historical/h2_revert_f04804fa13_unauth_kx_hint.diff",
+  "patch_sha256": "83b6a1efa973ce93234567fa9710a7dfb845436e0ced15dab7d15f6962d81e58"
+}

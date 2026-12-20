@@ -1,0 +1,25 @@
+{
+  "bug_id": "H3",
+  "category": "Historical",
+  "title": "start_traffic flushes buffered inner application data before rejecting ECH to untrusted outer server",
+  "advisory_id": "GHSA-vp88-798v-h67f",
+  "upstream_commit": "4de14a508f",
+  "source_location": "rustls/src/client/tls13.rs:1540-1545",
+  "rust_target_files": [
+    "rustls/src/client/tls13.rs"
+  ],
+  "spec_predicate": "S3_EchRejectionIsolationSound",
+  "disproof_theorem": "BugInjection.Historical.H3.disproof",
+  "nonvacuity_theorem": "BugInjection.Historical.H3.nonvacuous",
+  "witness_token": "WITNESS_H3_ECH_REJECTION_APPDATA_LEAK",
+  "rust_test": "test_witness_h3_ech_rejection_appdata_leak",
+  "witness": {
+    "ech_rejected": true,
+    "buffered_bytes": 28,
+    "flushed_to_outer": 28
+  },
+  "expected_behavior": "EchStatus::Rejected triggers fatal ech_required alert strictly before start_traffic flushes sendable_plaintext",
+  "mutant_behavior": "Reordering start_traffic before EchStatus::Rejected encrypts and queues inner application data to the outer server",
+  "patch": "patches/historical/h3_revert_4de14a508f_ech_rejection_flush.diff",
+  "patch_sha256": "2e3051674114b951e52371c91c8b428a5d82010d04c1247289908e885d0f88a1"
+}

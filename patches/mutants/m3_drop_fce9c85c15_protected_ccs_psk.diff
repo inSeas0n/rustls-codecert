@@ -1,0 +1,29 @@
+diff --git a/rustls/src/msgs/message/inbound.rs b/rustls/src/msgs/message/inbound.rs
+--- a/rustls/src/msgs/message/inbound.rs
++++ b/rustls/src/msgs/message/inbound.rs
+@@ -74,9 +74,8 @@
+         // > which receives a protected change_cipher_spec record MUST abort the
+         // > handshake with an "unexpected_message" alert.
+         // <https://www.rfc-editor.org/rfc/rfc9846#section-5>
+-        if self.typ == ContentType::ChangeCipherSpec {
+-            return Err(PeerMisbehaved::IllegalMiddleboxChangeCipherSpec.into());
+-        }
++        // M3 security mutant: omits protected ChangeCipherSpec rejection
++        let _ = ContentType::ChangeCipherSpec;
+ 
+         if payload.len() > MAX_FRAGMENT_LEN {
+             return Err(Error::PeerSentOversizedRecord);
+diff --git a/rustls/src/server/tls13.rs b/rustls/src/server/tls13.rs
+--- a/rustls/src/server/tls13.rs
++++ b/rustls/src/server/tls13.rs
+@@ -672,8 +672,9 @@
+          *  "pre_shared_key" extension."
+          *
+          * (RFC8446, 4.2.10) */
++        // M3 security mutant: omits psk_index == 0 first-PSK guard
+         let early_data_possible = early_data_requested
+-            && psk_index == 0
++            && psk_index < usize::MAX
+             && resume.is_fresh()
+             && Some(resume.version) == cx.common.negotiated_version
+             && resume.cipher_suite == suite.common.suite

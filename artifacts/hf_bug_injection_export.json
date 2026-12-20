@@ -1,0 +1,164 @@
+{
+  "schema_version": "hf-real-code-bug-injection-v1",
+  "campaign": "RustlsCodeCert",
+  "version": "1.0.0",
+  "author": "Jordan D. Endres",
+  "orcid": "https://orcid.org/0009-0007-1081-324X",
+  "upstream_repo": "https://github.com/rustls/rustls",
+  "upstream_tag": "v/0.23.49",
+  "upstream_commit": "b2228364e2f5165f81be82d9d1e8f871a22cf190",
+  "license": "MIT",
+  "embargo_status": "clear_public_patched_upstream",
+  "row_count": 9,
+  "rows": [
+    {
+      "bug_id": "H1",
+      "category": "Historical",
+      "advisory_id": "GHSA-2mjx-qc3c-rqvc",
+      "upstream_commit": "f9d4ee92b2",
+      "rust_target_files": [
+        "rustls/src/msgs/deframer/handshake.rs",
+        "rustls/src/conn.rs"
+      ],
+      "lean_disproof_theorem": "BugInjection.Historical.H1.disproof",
+      "witness_token": "WITNESS_H1_TLS13_RECORD_EPOCH_BOUNDARY",
+      "rust_cve_reintro_status": "PASS_BUG_CAUGHT",
+      "patch": "patches/historical/h1_revert_f9d4ee92b2_record_epoch_boundary.diff",
+      "patch_sha256": "83120a57228a4f5ece69c567f67f254cfb9d6c8221b6e7a4e6635568cba0b40a",
+      "license": "MIT",
+      "embargo_status": "clear_public_patched_upstream"
+    },
+    {
+      "bug_id": "H2",
+      "category": "Historical",
+      "advisory_id": "GHSA-w44r-93j7-qv28",
+      "upstream_commit": "f04804fa13",
+      "rust_target_files": [
+        "rustls/src/client/tls13.rs"
+      ],
+      "lean_disproof_theorem": "BugInjection.Historical.H2.disproof",
+      "witness_token": "WITNESS_H2_UNAUTH_KX_HINT_PQ_DOWNGRADE",
+      "rust_cve_reintro_status": "PASS_BUG_CAUGHT",
+      "patch": "patches/historical/h2_revert_f04804fa13_unauth_kx_hint.diff",
+      "patch_sha256": "83b6a1efa973ce93234567fa9710a7dfb845436e0ced15dab7d15f6962d81e58",
+      "license": "MIT",
+      "embargo_status": "clear_public_patched_upstream"
+    },
+    {
+      "bug_id": "H3",
+      "category": "Historical",
+      "advisory_id": "GHSA-vp88-798v-h67f",
+      "upstream_commit": "4de14a508f",
+      "rust_target_files": [
+        "rustls/src/client/tls13.rs"
+      ],
+      "lean_disproof_theorem": "BugInjection.Historical.H3.disproof",
+      "witness_token": "WITNESS_H3_ECH_REJECTION_APPDATA_LEAK",
+      "rust_cve_reintro_status": "PASS_BUG_CAUGHT",
+      "patch": "patches/historical/h3_revert_4de14a508f_ech_rejection_flush.diff",
+      "patch_sha256": "2e3051674114b951e52371c91c8b428a5d82010d04c1247289908e885d0f88a1",
+      "license": "MIT",
+      "embargo_status": "clear_public_patched_upstream"
+    },
+    {
+      "bug_id": "H4",
+      "category": "Historical",
+      "advisory_id": "GHSA-h2v8-394m-p7vv",
+      "upstream_commit": "1aa987af37",
+      "rust_target_files": [
+        "rustls/src/compress.rs"
+      ],
+      "lean_disproof_theorem": "BugInjection.Historical.H4.disproof",
+      "witness_token": "WITNESS_H4_BROTLI_PREAUTH_WINDOW_1GIB",
+      "rust_cve_reintro_status": "PASS_BUG_CAUGHT",
+      "patch": "patches/historical/h4_revert_1aa987af37_brotli_window_cap.diff",
+      "patch_sha256": "b4d86065ccfc784b0d77dd81e29b09ba77dc825e012e4921f9074962e260736e",
+      "license": "MIT",
+      "embargo_status": "clear_public_patched_upstream"
+    },
+    {
+      "bug_id": "H5",
+      "category": "Historical",
+      "advisory_id": "GHSA-c8m5-c952-6cm4",
+      "upstream_commit": "dcdb9464d3+6d0ba089d6",
+      "rust_target_files": [
+        "rustls/src/msgs/persist.rs",
+        "rustls/src/client/handy.rs"
+      ],
+      "lean_disproof_theorem": "BugInjection.Historical.H5.disproof",
+      "witness_token": "WITNESS_H5_SESSION_DEBUG_SECRET_LEAK",
+      "rust_cve_reintro_status": "PASS_BUG_CAUGHT",
+      "patch": "patches/historical/h5_revert_dcdb9464d3_session_debug_secret.diff",
+      "patch_sha256": "084890a6fe4c955a05e20a449e21d4a739cb937cd81a389627f94746e986fc83",
+      "license": "MIT",
+      "embargo_status": "clear_public_patched_upstream"
+    },
+    {
+      "bug_id": "H6",
+      "category": "Historical",
+      "advisory_id": "CVE-2024-32650/GHSA-6g7w-8wpp-frhj",
+      "upstream_commit": "6e938bcfe8",
+      "rust_target_files": [
+        "rustls/src/conn.rs"
+      ],
+      "lean_disproof_theorem": "BugInjection.Historical.H6.disproof",
+      "witness_token": "WITNESS_H6_COMPLETE_IO_INFINITE_LOOP",
+      "rust_cve_reintro_status": "PASS_BUG_CAUGHT",
+      "patch": "patches/historical/h6_revert_6e938bcfe8_complete_io_loop.diff",
+      "patch_sha256": "b7edd6c348aba00935bcd983811bc5f24d12f7de22db8caf12d9ec339385ab2d",
+      "license": "MIT",
+      "embargo_status": "clear_public_patched_upstream"
+    },
+    {
+      "bug_id": "M1",
+      "category": "Mutants",
+      "advisory_id": "commit:ab3ca337cc+9363630547+74343e7047",
+      "upstream_commit": "ab3ca337cc+9363630547+74343e7047",
+      "rust_target_files": [
+        "rustls/src/record_layer.rs",
+        "rustls/src/common_state.rs"
+      ],
+      "lean_disproof_theorem": "BugInjection.Mutants.M1.disproof",
+      "witness_token": "WITNESS_M1_AEAD_FRAGMENT_SEQ_EXHAUSTION",
+      "rust_cve_reintro_status": "PASS_BUG_CAUGHT",
+      "patch": "patches/mutants/m1_drop_ab3ca337cc_aead_frag_precheck.diff",
+      "patch_sha256": "adb24c9b88478c302be6c28d7f40e4d077cb3774bd325b34f4150d39c7cef755",
+      "license": "MIT",
+      "embargo_status": "clear_public_patched_upstream"
+    },
+    {
+      "bug_id": "M2",
+      "category": "Mutants",
+      "advisory_id": "commit:e553a7a70f+185a063b5f+9fafe6dd0c",
+      "upstream_commit": "e553a7a70f+185a063b5f+9fafe6dd0c",
+      "rust_target_files": [
+        "rustls/src/server/hs.rs"
+      ],
+      "lean_disproof_theorem": "BugInjection.Mutants.M2.disproof",
+      "witness_token": "WITNESS_M2_POST_HRR_TLS12_CIPHER_DOWNGRADE",
+      "rust_cve_reintro_status": "PASS_BUG_CAUGHT",
+      "patch": "patches/mutants/m2_drop_e553a7a70f_post_hrr_lock.diff",
+      "patch_sha256": "098f4dab2435af366a8e97e8baa0de7eb7022133622d0445082db4e839b5606d",
+      "license": "MIT",
+      "embargo_status": "clear_public_patched_upstream"
+    },
+    {
+      "bug_id": "M3",
+      "category": "Mutants",
+      "advisory_id": "commit:fce9c85c15+5ed42b323d",
+      "upstream_commit": "fce9c85c15+5ed42b323d",
+      "rust_target_files": [
+        "rustls/src/conn.rs",
+        "rustls/src/msgs/message/inbound.rs",
+        "rustls/src/server/tls13.rs"
+      ],
+      "lean_disproof_theorem": "BugInjection.Mutants.M3.disproof",
+      "witness_token": "WITNESS_M3_PROTECTED_CCS_AND_NONFIRST_PSK",
+      "rust_cve_reintro_status": "PASS_BUG_CAUGHT",
+      "patch": "patches/mutants/m3_drop_fce9c85c15_protected_ccs_psk.diff",
+      "patch_sha256": "939d3344520b14770c4ad343dd7bb825ee7131af4c3970bc1a382fb28009ad3a",
+      "license": "MIT",
+      "embargo_status": "clear_public_patched_upstream"
+    }
+  ]
+}

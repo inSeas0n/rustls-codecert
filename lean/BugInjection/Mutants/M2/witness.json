@@ -1,0 +1,26 @@
+{
+  "bug_id": "M2",
+  "category": "Mutants",
+  "title": "ExpectClientHello drops post-HRR TLS 1.2 lockout and cipher-suite consistency lock (RFC 9846 s4.2.4)",
+  "advisory_id": "commit:e553a7a70f+185a063b5f+9fafe6dd0c",
+  "upstream_commit": "e553a7a70f+185a063b5f+9fafe6dd0c",
+  "source_location": "rustls/src/server/hs.rs:355-358,476-487",
+  "rust_target_files": [
+    "rustls/src/server/hs.rs"
+  ],
+  "spec_predicate": "S8_PostHrrConsistencySound",
+  "disproof_theorem": "BugInjection.Mutants.M2.disproof",
+  "nonvacuity_theorem": "BugInjection.Mutants.M2.nonvacuous",
+  "witness_token": "WITNESS_M2_POST_HRR_TLS12_CIPHER_DOWNGRADE",
+  "rust_test": "test_witness_m2_post_hrr_tls12_cipher_downgrade",
+  "witness": {
+    "hrr_sent": true,
+    "version": "0x0303",
+    "ch1_suite": "0x1301",
+    "ch2_suite": "0x1302"
+  },
+  "expected_behavior": "Server rejects post-HRR TLS 1.2 downgrade with Tls12NotOfferedOrEnabled and suite change with CipherSuiteDifferedOnRetry",
+  "mutant_behavior": "Removing !previous_hello.is_some() and before_retry != suite permits post-HRR TLS 1.2 downgrade",
+  "patch": "patches/mutants/m2_drop_e553a7a70f_post_hrr_lock.diff",
+  "patch_sha256": "098f4dab2435af366a8e97e8baa0de7eb7022133622d0445082db4e839b5606d"
+}

@@ -1,0 +1,25 @@
+{
+  "bug_id": "H5",
+  "category": "Historical",
+  "title": "ClientSessionCommon fmt::Debug emits raw session secret bytes violating observational non-interference",
+  "advisory_id": "GHSA-c8m5-c952-6cm4",
+  "upstream_commit": "dcdb9464d3+6d0ba089d6",
+  "source_location": "rustls/src/msgs/persist.rs:312-332",
+  "rust_target_files": [
+    "rustls/src/msgs/persist.rs",
+    "rustls/src/client/handy.rs"
+  ],
+  "spec_predicate": "S5_SessionDebugNonInterference",
+  "disproof_theorem": "BugInjection.Historical.H5.disproof",
+  "nonvacuity_theorem": "BugInjection.Historical.H5.nonvacuous",
+  "witness_token": "WITNESS_H5_SESSION_DEBUG_SECRET_LEAK",
+  "rust_test": "test_witness_h5_session_debug_secret_leak",
+  "witness": {
+    "secret1_hex": "a5a5a5a5",
+    "secret2_hex": "5a5a5a5a"
+  },
+  "expected_behavior": "ClientSessionCommon::fmt omits secret via secret: _ and finish_non_exhaustive()",
+  "mutant_behavior": "Formatting .field(\"secret\", secret) exposes raw session keys in Debug logs",
+  "patch": "patches/historical/h5_revert_dcdb9464d3_session_debug_secret.diff",
+  "patch_sha256": "084890a6fe4c955a05e20a449e21d4a739cb937cd81a389627f94746e986fc83"
+}

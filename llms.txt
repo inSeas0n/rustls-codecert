@@ -1,0 +1,19 @@
+# RustlsCodeCert — Real-Code Formal Verification of rustls/rustls v/0.23.49 (RFC 9846)
+> Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorry) verification & BugInjection suite for rustls/rustls v/0.23.49 (b2228364e2f5165f81be82d9d1e8f871a22cf190). First production consumer of bit-exact vendored ConstellationCoreSingle.lean (v1.0.0 997e9c0, SHA-256 b17074225f7f...).
+> Author: Jordan D. Endres (Independent Researcher, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI assistance: Gemini 4 Neon xHigh. Independent research; not affiliated with Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+## Verified Metrics
+- Lean 4.37.0 (`lake_dir = "lean"`): 47 positive modules (46 project-owned + 1 vendored; 107/107 Lake jobs, 53 audited public theorems, 0 sorry, 0 native_decide, 0 bv_decide, 0 grind, 0 Mathlib)
+- Zero-choice core Proofs: all 40 core `RustlsCodeCert.Proofs.*` theorems stay strictly <= {propext} (32 zero-axiom, 8 [propext], 0 Classical.choice)
+- Challenge.lean & Palomar 5-Kernel Replay: 40 curated headline theorems (29 core Proofs + 11 BugInjection disproofs) pass 5/5 kernels (con-leche, con-ron, lean-kernel-challenge, leanchecker-paranoid, nanoda_bin)
+- BugInjection & CVE-Reintro: 9/9 (H1-H6 Historical GHSAs/CVEs + M1-M3 Mutants), 9/9 PASS_BUG_CAUGHT in isolated TempDir (`live_repo_unchanged = true`)
+- Pure-Rust offline harness: 13/13 tests pass (`#![forbid(unsafe_code)]`, 0 aws-lc-sys/NASM, 64/64 Lean golden vectors verified live; live audit of unbuffered.rs, zlib compress.rs, quic.rs confirms 0 exploitable defects)
+- Anti-Goodhart Dual TCB: project-owned Tier-1 0.6176% (34 / 5,505 LOC <= 5.00%; packet 2,690 B <= 8 KiB) + Tier-2 256 LOC (combined 5.27%) + Disjoint Proofs 1,275 LOC + Safe Host 3,940 LOC = 5,505 LOC; + 1,638 LOC vendored ConstellationCoreSingle = 7,143 full-repo LOC (full-repo Tier-1 0.4760%)
+- Neg controls & feeds: 10/10 `lean/neg/` fail (rc=1); 4 Harbor 1.3 R1-R4 TLS seeds; 9-row HF BugInjection export
+
+## Key Files
+- lean/Challenge.lean & lean/Spec/SecuritySpec.lean: Palomar restatement (40 axiom pins) & Tier-1 specs (34 LOC)
+- lean/Vendor/ConstellationCoreSingle.lean: Bit-exact vendored shared proof canon (0 edits)
+- lean/EmitGoldenVectors.lean: Executable Lean-to-Rust golden-vector emitter (64 vectors)
+- docs/REPORT.md & docs/TRUSTED_BASE.md: Technical report & Dual TCB audit guide
+- scripts/trust_audit.py: Anti-Goodhart Dual TCB scanner, isolated CVE-reintro & hard-negative tests

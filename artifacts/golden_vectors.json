@@ -1,0 +1,89 @@
+{
+  "schema_version": "rustls-codecert-golden-vectors-v1",
+  "upstream_tag": "v/0.23.49",
+  "upstream_commit": "b2228364e2f5165f81be82d9d1e8f871a22cf190",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "total_vectors": 64,
+  "record_boundary_vectors": [
+    {"msg_epoch": 0, "req_epoch": 0, "pending_spans": 0, "trailing_bytes": 0, "aligned": true, "key_change_ok": true},
+    {"msg_epoch": 1, "req_epoch": 1, "pending_spans": 0, "trailing_bytes": 0, "aligned": true, "key_change_ok": true},
+    {"msg_epoch": 2, "req_epoch": 1, "pending_spans": 0, "trailing_bytes": 0, "aligned": true, "key_change_ok": true},
+    {"msg_epoch": 0, "req_epoch": 1, "pending_spans": 0, "trailing_bytes": 0, "aligned": true, "key_change_ok": false},
+    {"msg_epoch": 0, "req_epoch": 1, "pending_spans": 1, "trailing_bytes": 1, "aligned": false, "key_change_ok": false},
+    {"msg_epoch": 1, "req_epoch": 1, "pending_spans": 1, "trailing_bytes": 0, "aligned": false, "key_change_ok": false},
+    {"msg_epoch": 1, "req_epoch": 1, "pending_spans": 0, "trailing_bytes": 4, "aligned": false, "key_change_ok": false},
+    {"msg_epoch": 2, "req_epoch": 2, "pending_spans": 0, "trailing_bytes": 0, "aligned": true, "key_change_ok": true}
+  ],
+  "quic_space_vectors": [
+    {"cur_space": 0, "new_space": 0, "pending_spans": 1, "trailing_bytes": 4, "ok": true},
+    {"cur_space": 0, "new_space": 1, "pending_spans": 0, "trailing_bytes": 0, "ok": true},
+    {"cur_space": 0, "new_space": 1, "pending_spans": 1, "trailing_bytes": 0, "ok": false},
+    {"cur_space": 0, "new_space": 1, "pending_spans": 0, "trailing_bytes": 3, "ok": false},
+    {"cur_space": 1, "new_space": 2, "pending_spans": 0, "trailing_bytes": 0, "ok": true},
+    {"cur_space": 1, "new_space": 2, "pending_spans": 2, "trailing_bytes": 8, "ok": false}
+  ],
+  "kx_ech_vectors": [
+    {"server_authenticated": false, "allow_kx_hint": false, "ech_rejected": true, "buffered_bytes": 28, "flushed_to_outer": 0, "ech_alert_sent": true},
+    {"server_authenticated": false, "allow_kx_hint": false, "ech_rejected": true, "buffered_bytes": 0, "flushed_to_outer": 0, "ech_alert_sent": true},
+    {"server_authenticated": false, "allow_kx_hint": false, "ech_rejected": false, "buffered_bytes": 64, "flushed_to_outer": 64, "ech_alert_sent": false},
+    {"server_authenticated": true, "allow_kx_hint": true, "ech_rejected": true, "buffered_bytes": 28, "flushed_to_outer": 0, "ech_alert_sent": true},
+    {"server_authenticated": true, "allow_kx_hint": true, "ech_rejected": true, "buffered_bytes": 1024, "flushed_to_outer": 0, "ech_alert_sent": true},
+    {"server_authenticated": true, "allow_kx_hint": true, "ech_rejected": false, "buffered_bytes": 128, "flushed_to_outer": 128, "ech_alert_sent": false}
+  ],
+  "brotli_zlib_vectors": [
+    {"lgwin": 10, "out_len": 64, "brotli_strict_ok": true, "zlib_window_bits": 15, "zlib_total_in": 32, "zlib_total_out": 64, "zlib_ok": true},
+    {"lgwin": 16, "out_len": 4096, "brotli_strict_ok": true, "zlib_window_bits": 15, "zlib_total_in": 100, "zlib_total_out": 4096, "zlib_ok": true},
+    {"lgwin": 22, "out_len": 65536, "brotli_strict_ok": true, "zlib_window_bits": 15, "zlib_total_in": 512, "zlib_total_out": 65536, "zlib_ok": true},
+    {"lgwin": 24, "out_len": 65536, "brotli_strict_ok": true, "zlib_window_bits": 15, "zlib_total_in": 512, "zlib_total_out": 65536, "zlib_ok": true},
+    {"lgwin": 25, "out_len": 64, "brotli_strict_ok": false, "zlib_window_bits": 15, "zlib_total_in": 32, "zlib_total_out": 64, "zlib_ok": true},
+    {"lgwin": 26, "out_len": 16, "brotli_strict_ok": false, "zlib_window_bits": 15, "zlib_total_in": 16, "zlib_total_out": 16, "zlib_ok": true},
+    {"lgwin": 30, "out_len": 65536, "brotli_strict_ok": false, "zlib_window_bits": 15, "zlib_total_in": 64, "zlib_total_out": 65536, "zlib_ok": true},
+    {"lgwin": 22, "out_len": 65537, "brotli_strict_ok": false, "zlib_window_bits": 15, "zlib_total_in": 64, "zlib_total_out": 65537, "zlib_ok": false},
+    {"lgwin": 9, "out_len": 64, "brotli_strict_ok": false, "zlib_window_bits": 16, "zlib_total_in": 32, "zlib_total_out": 64, "zlib_ok": false},
+    {"lgwin": 22, "out_len": 64, "brotli_strict_ok": true, "zlib_window_bits": 15, "zlib_total_in": 32, "zlib_total_out": 63, "zlib_ok": false}
+  ],
+  "complete_io_vectors": [
+    {"eof": true, "alert_or_closed": true, "buffered_bytes": 1, "step_halted": true, "step_remaining": 1, "rank": 2, "terminated_within_rank": true},
+    {"eof": true, "alert_or_closed": false, "buffered_bytes": 10, "step_halted": true, "step_remaining": 10, "rank": 11, "terminated_within_rank": true},
+    {"eof": false, "alert_or_closed": true, "buffered_bytes": 5, "step_halted": true, "step_remaining": 5, "rank": 6, "terminated_within_rank": true},
+    {"eof": false, "alert_or_closed": false, "buffered_bytes": 0, "step_halted": true, "step_remaining": 0, "rank": 1, "terminated_within_rank": true},
+    {"eof": false, "alert_or_closed": false, "buffered_bytes": 1, "step_halted": false, "step_remaining": 0, "rank": 2, "terminated_within_rank": true},
+    {"eof": false, "alert_or_closed": false, "buffered_bytes": 8, "step_halted": false, "step_remaining": 7, "rank": 9, "terminated_within_rank": true}
+  ],
+  "debug_noninterference_vectors": [
+    {"ticket_len": 32, "epoch": 1700000000, "lifetime_secs": 3600, "client_debug_equal": true, "server_debug_equal": true},
+    {"ticket_len": 64, "epoch": 1750000000, "lifetime_secs": 7200, "client_debug_equal": true, "server_debug_equal": true},
+    {"ticket_len": 128, "epoch": 1760000000, "lifetime_secs": 604800, "client_debug_equal": true, "server_debug_equal": true},
+    {"ticket_len": 48, "epoch": 1770000000, "lifetime_secs": 86400, "client_debug_equal": true, "server_debug_equal": true}
+  ],
+  "aead_seq_vectors": [
+    {"write_seq": 0, "n_frags": 1, "limit": 2, "pre_encrypt_last": "Nothing", "pre_check_ok": true, "check_all_ok": true},
+    {"write_seq": 0, "n_frags": 2, "limit": 2, "pre_encrypt_last": "Nothing", "pre_check_ok": true, "check_all_ok": true},
+    {"write_seq": 0, "n_frags": 3, "limit": 2, "pre_encrypt_last": "RefreshOrClose", "pre_check_ok": false, "check_all_ok": false},
+    {"write_seq": 1, "n_frags": 1, "limit": 2, "pre_encrypt_last": "Nothing", "pre_check_ok": true, "check_all_ok": true},
+    {"write_seq": 1, "n_frags": 2, "limit": 2, "pre_encrypt_last": "RefreshOrClose", "pre_check_ok": false, "check_all_ok": false},
+    {"write_seq": 8, "n_frags": 1, "limit": 10, "pre_encrypt_last": "Nothing", "pre_check_ok": true, "check_all_ok": true},
+    {"write_seq": 8, "n_frags": 2, "limit": 10, "pre_encrypt_last": "Nothing", "pre_check_ok": true, "check_all_ok": true},
+    {"write_seq": 8, "n_frags": 3, "limit": 10, "pre_encrypt_last": "RefreshOrClose", "pre_check_ok": false, "check_all_ok": false},
+    {"write_seq": 18446744073709486078, "n_frags": 2, "limit": 18446744073709486080, "pre_encrypt_last": "Nothing", "pre_check_ok": true, "check_all_ok": true},
+    {"write_seq": 18446744073709486078, "n_frags": 3, "limit": 18446744073709486080, "pre_encrypt_last": "RefreshOrClose", "pre_check_ok": false, "check_all_ok": false}
+  ],
+  "post_hrr_vectors": [
+    {"hrr_sent": true, "version": 772, "ch1_suite": 4865, "ch2_suite": 4865, "sni_match": true, "ch2_early_data": false, "ch1_psk_withdrawn": false, "valid": true},
+    {"hrr_sent": true, "version": 772, "ch1_suite": 4865, "ch2_suite": 4865, "sni_match": true, "ch2_early_data": false, "ch1_psk_withdrawn": true, "valid": true},
+    {"hrr_sent": true, "version": 771, "ch1_suite": 4865, "ch2_suite": 4865, "sni_match": true, "ch2_early_data": false, "ch1_psk_withdrawn": false, "valid": false},
+    {"hrr_sent": true, "version": 772, "ch1_suite": 4865, "ch2_suite": 4866, "sni_match": true, "ch2_early_data": false, "ch1_psk_withdrawn": false, "valid": false},
+    {"hrr_sent": true, "version": 772, "ch1_suite": 4865, "ch2_suite": 4865, "sni_match": false, "ch2_early_data": false, "ch1_psk_withdrawn": false, "valid": false},
+    {"hrr_sent": true, "version": 772, "ch1_suite": 4865, "ch2_suite": 4865, "sni_match": true, "ch2_early_data": true, "ch1_psk_withdrawn": false, "valid": false},
+    {"hrr_sent": false, "version": 771, "ch1_suite": 156, "ch2_suite": 156, "sni_match": true, "ch2_early_data": false, "ch1_psk_withdrawn": false, "valid": true}
+  ],
+  "ccs_early_data_vectors": [
+    {"enc_level": 0, "ccs_accepted": true, "early_data_requested": true, "psk_index": 0, "meta_match": true, "early_data_accepted": true},
+    {"enc_level": 1, "ccs_accepted": false, "early_data_requested": true, "psk_index": 0, "meta_match": true, "early_data_accepted": true},
+    {"enc_level": 2, "ccs_accepted": false, "early_data_requested": true, "psk_index": 0, "meta_match": true, "early_data_accepted": true},
+    {"enc_level": 0, "ccs_accepted": true, "early_data_requested": true, "psk_index": 1, "meta_match": true, "early_data_accepted": false},
+    {"enc_level": 1, "ccs_accepted": false, "early_data_requested": true, "psk_index": 1, "meta_match": true, "early_data_accepted": false},
+    {"enc_level": 0, "ccs_accepted": true, "early_data_requested": false, "psk_index": 0, "meta_match": true, "early_data_accepted": false},
+    {"enc_level": 0, "ccs_accepted": true, "early_data_requested": true, "psk_index": 0, "meta_match": false, "early_data_accepted": false}
+  ]
+}

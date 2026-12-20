@@ -1,0 +1,237 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "RustlsCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for rustls/rustls (v/0.23.49, RFC 9846 TLS 1.3)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide, 0 bv_decide, 0 grind)
+    real-code formal verification of the deployed Rust TLS 1.3 state machine and record-security
+    invariants in `rustls/rustls` (pinned read-only at tag `v/0.23.49`, commit
+    `b2228364e2f5165f81be82d9d1e8f871a22cf190`, Apache-2.0 OR ISC OR MIT). First production
+    consumer of bit-exact vendored `ConstellationCoreSingle.lean` (`ConstellationCore` v1.0.0
+    `997e9c0`, SHA-256 `b17074225f7f1801c95fa673a6e5383490ef1e4df7ee68d5443efc2cff6737d0`, 0 local
+    edits), instantiating `TransSys`, `InvPreserved`, `inv_holds_all_reachable`, `EpochMono`,
+    `epoch_no_rollback`, `addNoOverflowU64`, and `checkAll_sound` across all 5 RFC 9846 security
+    pillars (encryption-level record boundary alignment, authenticated-only PQ hybrid `kx_hint`
+    caching and ECH rejection isolation, pre-auth Brotli window cap and well-founded `complete_io`
+    termination, session-secret `Debug` non-interference, and AEAD fragmented sequence pre-checks
+    plus post-HRR downgrade lock and protected CCS / first-PSK 0-RTT guards). Ships 47 positive
+    Pure-Init Lean modules under `lean/` (46 project-owned + 1 vendored; 107/107 Lake jobs; 53
+    audited public theorems in `lean/VerifyAxioms.lean` with 0 `Classical.choice` across all 40
+    core `Proofs.*` theorems; 40 curated headline theorems restated and axiom-pinned in
+    `lean/Challenge.lean`), an executable Lean-to-Rust golden-vector differential bridge
+    (`EmitGoldenVectors.lean` -> 64/64 vectors verified offline against live `rustls v/0.23.49`
+    by a `#![forbid(unsafe_code)]` pure-Rust harness with zero `aws-lc-sys`/NASM, 13/13 tests
+    pass), 10/10 failing kernel-refutation negative controls (`lean/neg/`), 9/9 `BugInjection/`
+    machine-checked disproofs (6 Historical GHSAs/CVEs `H1`-`H6` + 3 Mutants `M1`-`M3`, 9/9
+    `PASS_BUG_CAUGHT` in isolated `TemporaryDirectory()` runs), Anti-Goodhart Dual TCB accounting
+    (project-owned Tier-1 `0.6176%` = 34 / 5,505 LOC excluding vendored library; combined Tier-1 +
+    256 LOC Tier-2 = `5.2679%` project-owned; full 5-strata repo = 7,143 LOC incl. 1,638 LOC
+    vendored `ConstellationCoreSingle.lean`, full-repo Tier-1 `0.4760%`), and a defensive live
+    parity audit of `conn/unbuffered.rs`, `compress.rs` (`zlib-rs`), and `quic.rs` confirming 0
+    unpatched exploitable defects. Independently replayed across 5/5 Lean 4 kernels
+    (`lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "94A60"
+    - "68M15"
+
+sources:
+  - title: "rustls/rustls: A modern TLS library in Rust (tag v/0.23.49, commit b2228364e2f5165f81be82d9d1e8f871a22cf190)"
+    authors:
+      - "Rustls Contributors"
+    id: "https://github.com/rustls/rustls/tree/b2228364e2f5165f81be82d9d1e8f871a22cf190"
+    type: "software"
+    location: "rustls/src/{msgs/deframer/handshake.rs,conn.rs,conn/unbuffered.rs,common_state.rs,client/tls13.rs,client/handy.rs,compress.rs,msgs/persist.rs,record_layer.rs,server/hs.rs,server/tls13.rs,msgs/message/inbound.rs,quic.rs}"
+    relationship: "formalizes"
+    license: "Apache-2.0 OR ISC OR MIT"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream Rust TLS library at v/0.23.49. All 9 security invariants S1-S9 hold on v/0.23.49; live defensive audit found 0 unpatched exploitable defects."
+  - title: "The Transport Layer Security (TLS) Protocol Version 1.3 (RFC 9846)"
+    authors:
+      - "Eric Rescorla"
+    id: "https://doi.org/10.17487/RFC9846"
+    type: "paper"
+    location: "IETF RFC 9846 (July 2026; obsoletes RFC 8446)"
+    relationship: "other"
+    author_endorsement: "none"
+  - title: "Formal Security and Functional Verification of Cryptographic Protocol Implementations in Rust"
+    authors:
+      - "Karthikeyan Bhargavan"
+      - "Lasse Letager Hansen"
+      - "Franziskus Kiefer"
+      - "Jonas Schneider-Bensch"
+      - "Bas Spitters"
+    id: "https://doi.org/10.1145/3719027.3765213"
+    type: "paper"
+    location: "ACM CCS 2025 (Bertie verified Rust TLS 1.3)"
+    relationship: "other"
+    author_endorsement: "none"
+
+related_formalizations:
+  - id: "https://github.com/inSeas0n/constellation-core"
+    relationship: "builds-on"
+    note: >-
+      Bit-exact vendored consumer of ConstellationCore v1.0.0 (`997e9c0`,
+      `ConstellationCoreSingle.lean`, SHA-256 `b17074225f7f...`, 0 edits), instantiating
+      `Protocol.{TransSys, InvPreserved, inv_holds_all_reachable, EpochMono, epoch_no_rollback}`,
+      `CryptoPrim.addNoOverflowU64`, and `CertComb.checkAll_sound`.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Architectural and methodological reference for the `BugInjection/` (`Historical/` +
+      `Mutants/` + `Witness.lean` + `NonVacuity.lean` + `Disproof.lean` + `bugs.toml`) and
+      `comparator/` non-vacuity verification pattern. Independent work; not affiliated with
+      Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import `Challenge.lean`,
+      `formalization.yaml` (v0.4), and `comparator.json` convention (arXiv:2611.21749).
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        10/10 failing negative controls, executable Lean-to-Rust golden-vector parity (64 vectors),
+        9/9 `BugInjection/` machine-checked disproofs, isolated TempDir Rust CVE-reintroduction
+        harness (`harness/` + `rc trust-audit cve-reintro` + `scripts/trust_audit.py`), and
+        `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + pure-Rust cargo verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4
+    Neon xHigh; all Lean 4.37.0 proofs, BugInjection disproofs, negative controls, Rust parity
+    checks, and 5-kernel replays (`lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`,
+    `con-leche`, `con-ron`) were independently machine-checked. Independent research by Jordan D.
+    Endres; not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC,
+    Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 47 positive Pure-Init Lean 4.37.0 modules under `lean/` (`Vendor/`, `Spec/`, `Proofs/`,
+    `BugInjection/`, `RustlsCodeCert.lean`, `Challenge.lean`, `VerifyAxioms.lean`,
+    `EmitGoldenVectors.lean`; 107/107 Lake jobs, 0 `sorry`, 0 Mathlib), 10 failing negative
+    controls (`lean/neg/`), 9 historical/mutant unified Rust diffs (`patches/`), and a
+    `#![forbid(unsafe_code)]` offline pure-Rust harness (`harness/`). `lean/Challenge.lean`
+    restates and axiom-pins 40 curated headline theorems (29 zero-choice positive core proofs
+    strictly within `{propext}` + 11 `BugInjection/` disproofs; 32 zero-axiom, 6 `[propext]`,
+    2 `[propext, Classical.choice]`; 0 `sorryAx`, 0 `native_decide`, 0 `bv_decide`, 0 `grind`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && cd .. && agy-verify publish-audit --repos rustls-codecert --check-staging-meta --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "RustlsCodeCert.Proofs.checkKeyChangeAligned_sound"
+      file: "lean/Proofs/RecordBoundaryProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.tls13_deframer_inv_all_reachable"
+      file: "lean/Proofs/RecordBoundaryProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.tls13_read_epoch_no_rollback"
+      file: "lean/Proofs/RecordBoundaryProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.quic_read_hs_in_space_aligned"
+      file: "lean/Proofs/RecordBoundaryProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.allowKxHintCache_sound"
+      file: "lean/Proofs/HandshakePQProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.client_kx_inv_all_reachable"
+      file: "lean/Proofs/HandshakePQProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.unauth_server_hello_preserves_pq_preference"
+      file: "lean/Proofs/HandshakePQProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.finalizeClientEch_sound"
+      file: "lean/Proofs/HandshakePQProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.acceptBrotliStrictDecompress_sound"
+      file: "lean/Proofs/PreAuthBoundsProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.brotli_rejects_1gib_window"
+      file: "lean/Proofs/PreAuthBoundsProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.acceptZlibCertDecompress_sound"
+      file: "lean/Proofs/PreAuthBoundsProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.complete_io_always_terminates"
+      file: "lean/Proofs/PreAuthBoundsProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.clientCommonDebug_noninterference"
+      file: "lean/Proofs/SecretRedactionProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.serverSessionDebug_noninterference"
+      file: "lean/Proofs/SecretRedactionProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.preCheckFragmentedWrite_sound"
+      file: "lean/Proofs/RecordLimitHRRProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.preCheckFragmentedWrite_u64_exact"
+      file: "lean/Proofs/RecordLimitHRRProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.checkAllFragsWithinLimit_sound"
+      file: "lean/Proofs/RecordLimitHRRProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.validatePostHrrClientHello_sound"
+      file: "lean/Proofs/RecordLimitHRRProofs.lean"
+      sorry_count: 0
+    - declaration: "RustlsCodeCert.Proofs.protectedCcs_and_earlyData_sound"
+      file: "lean/Proofs/RecordLimitHRRProofs.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.H1.disproof"
+      file: "lean/BugInjection/Historical/H1/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.H2.disproof"
+      file: "lean/BugInjection/Historical/H2/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.H3.disproof"
+      file: "lean/BugInjection/Historical/H3/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.H4.disproof"
+      file: "lean/BugInjection/Historical/H4/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.H5.disproof"
+      file: "lean/BugInjection/Historical/H5/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.H6.disproof"
+      file: "lean/BugInjection/Historical/H6/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Mutants.M1.disproof"
+      file: "lean/BugInjection/Mutants/M1/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Mutants.M2.disproof"
+      file: "lean/BugInjection/Mutants/M2/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Mutants.M3.disproof"
+      file: "lean/BugInjection/Mutants/M3/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Proofs.all_historical_disproofs"
+      file: "lean/BugInjection/Proofs/HistoricalDisproofs.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Proofs.all_mutant_disproofs"
+      file: "lean/BugInjection/Proofs/MutantDisproofs.lean"
+      sorry_count: 0

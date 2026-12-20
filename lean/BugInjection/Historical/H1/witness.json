@@ -1,0 +1,27 @@
+{
+  "bug_id": "H1",
+  "category": "Historical",
+  "title": "HandshakeDeframer::is_aligned treats complete queued spans as aligned across encryption epoch change",
+  "advisory_id": "GHSA-2mjx-qc3c-rqvc",
+  "upstream_commit": "f9d4ee92b2",
+  "source_location": "rustls/src/msgs/deframer/handshake.rs:95-100",
+  "rust_target_files": [
+    "rustls/src/msgs/deframer/handshake.rs",
+    "rustls/src/conn.rs"
+  ],
+  "spec_predicate": "S1_RecordEpochBoundarySound",
+  "disproof_theorem": "BugInjection.Historical.H1.disproof",
+  "nonvacuity_theorem": "BugInjection.Historical.H1.nonvacuous",
+  "witness_token": "WITNESS_H1_TLS13_RECORD_EPOCH_BOUNDARY",
+  "rust_test": "test_witness_h1_tls13_record_epoch_boundary",
+  "witness": {
+    "msg_epoch": 0,
+    "req_epoch": 1,
+    "pending_spans": 1,
+    "trailing_bytes": 1
+  },
+  "expected_behavior": "ClientConnection rejects plaintext EncryptedExtensions coalesced after ServerHello with KeyEpochWithPendingFragment",
+  "mutant_behavior": "Reverting is_aligned() to check only incomplete spans allows complete trailing EncryptedExtensions across epoch boundary",
+  "patch": "patches/historical/h1_revert_f9d4ee92b2_record_epoch_boundary.diff",
+  "patch_sha256": "83120a57228a4f5ece69c567f67f254cfb9d6c8221b6e7a4e6635568cba0b40a"
+}

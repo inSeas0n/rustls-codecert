@@ -1,0 +1,13 @@
+diff --git a/rustls/src/compress.rs b/rustls/src/compress.rs
+--- a/rustls/src/compress.rs
++++ b/rustls/src/compress.rs
+@@ -214,7 +214,8 @@
+ 
+     impl CertDecompressor for BrotliDecompressor {
+         fn decompress(&self, input: &[u8], output: &mut [u8]) -> Result<(), DecompressionFailed> {
+-            let mut state = BrotliState::new_strict(
++            // H4 historical bug (GHSA-h2v8-394m-p7vv): enables large-window 2^30 mode
++            let mut state = BrotliState::new(
+                 StandardAlloc::default(),
+                 StandardAlloc::default(),
+                 StandardAlloc::default(),

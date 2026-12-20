@@ -1,0 +1,163 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "total_cases": 9,
+  "passed_cases": 9,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "H1",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 14.598,
+      "matched_tokens": [
+        "WITNESS_H1_TLS13_RECORD_EPOCH_BOUNDARY"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H1_TLS13_RECORD_EPOCH_BOUNDARY']",
+      "stdout_tail": " at tests\\bug_injection_witnesses.rs:46:13:\nassertion `left == right` failed: WITNESS_H1_TLS13_RECORD_EPOCH_BOUNDARY: plaintext EncryptedExtensions crossed epoch boundary\n  left: None\n right: Some(PeerMisbehaved(KeyEpochWithPendingFragment))\n\n\nfailures:\n    test_witness_h1_tls13_record_epoch_boundary\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s",
+      "stderr_tail": "ycpnhsbu\\case_0\\rustls-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.61s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>st_cve_ycpnhsbu\\cargo_target\\debug\\build\\rustls-codecert-harness/3aa90f580b7bbe3e\\out\\bug_injection_witnesses-3aa90f580b7bbe3e.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "H2",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 5.858,
+      "matched_tokens": [
+        "WITNESS_H2_UNAUTH_KX_HINT_PQ_DOWNGRADE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H2_UNAUTH_KX_HINT_PQ_DOWNGRADE']",
+      "stdout_tail": "int_pq_downgrade' (26748) panicked at tests\\bug_injection_witnesses.rs:46:13:\nassertion `left == right` failed: WITNESS_H2_UNAUTH_KX_HINT_PQ_DOWNGRADE: unauthenticated ServerHello cached kx_hint=Some(X25519)\n  left: Some(X25519)\n right: None\n\n\nfailures:\n    test_witness_h2_unauth_kx_hint_pq_downgrade\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s",
+      "stderr_tail": "_ycpnhsbu\\case_1\\rustls-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.30s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>st_cve_ycpnhsbu\\cargo_target\\debug\\build\\rustls-codecert-harness/a05e13b45c633ca8\\out\\bug_injection_witnesses-a05e13b45c633ca8.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "H3",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 6.426,
+      "matched_tokens": [
+        "WITNESS_H3_ECH_REJECTION_APPDATA_LEAK"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H3_ECH_REJECTION_APPDATA_LEAK']",
+      "stdout_tail": "eft != right` failed: WITNESS_H3_ECH_REJECTION_APPDATA_LEAK: inner app data flushed to outer server (plain=[84, 79, 80, 95, 83, 69, 67, 82, 69, 84, 95, 69, 67, 72, 95, 73, 78, 78, 69, 82, 95, 80, 65, 89, 76, 79, 65, 68])\n  left: 23\n right: 23\n\n\nfailures:\n    test_witness_h3_ech_rejection_appdata_leak\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.01s",
+      "stderr_tail": "_ycpnhsbu\\case_2\\rustls-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.81s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>st_cve_ycpnhsbu\\cargo_target\\debug\\build\\rustls-codecert-harness/443924e460ac5540\\out\\bug_injection_witnesses-443924e460ac5540.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "H4",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 10.424,
+      "matched_tokens": [
+        "WITNESS_H4_BROTLI_PREAUTH_WINDOW_1GIB"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H4_BROTLI_PREAUTH_WINDOW_1GIB']",
+      "stdout_tail": "E=1` environment variable to display a backtrace\n\nthread 'test_witness_h4_brotli_preauth_window_1gib' (48624) panicked at tests\\bug_injection_witnesses.rs:46:13:\nWITNESS_H4_BROTLI_PREAUTH_WINDOW_1GIB: large-window lgwin=30 stream was accepted\n\n\nfailures:\n    test_witness_h4_brotli_preauth_window_1gib\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s",
+      "stderr_tail": "_ycpnhsbu\\case_3\\rustls-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.43s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>st_cve_ycpnhsbu\\cargo_target\\debug\\build\\rustls-codecert-harness/d24efe686d2c6cbb\\out\\bug_injection_witnesses-d24efe686d2c6cbb.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "H5",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 9.916,
+      "matched_tokens": [
+        "WITNESS_H5_SESSION_DEBUG_SECRET_LEAK"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H5_SESSION_DEBUG_SECRET_LEAK']",
+      "stdout_tail": "9d92d2947c46d6163323536486d6163323536486d616332353631323334, epoch: 1797766919, lifetime_secs: 3600, server_cert_chain: CertificateChain([CertificateDer(0x3003020100)]), server_cert_verifier: (Weak), client_creds: (Weak), .. }, quic_params:  }\n\n\nfailures:\n    test_witness_h5_session_debug_secret_leak\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.01s",
+      "stderr_tail": "_ycpnhsbu\\case_4\\rustls-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.98s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>st_cve_ycpnhsbu\\cargo_target\\debug\\build\\rustls-codecert-harness/c36d5a7a057d230c\\out\\bug_injection_witnesses-c36d5a7a057d230c.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "H6",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 10.304,
+      "matched_tokens": [
+        "WITNESS_H6_COMPLETE_IO_INFINITE_LOOP"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H6_COMPLETE_IO_INFINITE_LOOP']",
+      "stdout_tail": "ronment variable to display a backtrace\n\nthread 'test_witness_h6_complete_io_infinite_loop' (30576) panicked at tests\\bug_injection_witnesses.rs:46:13:\nWITNESS_H6_COMPLETE_IO_INFINITE_LOOP: complete_io hung (>600ms) on early close_notify + EOF\n\n\nfailures:\n    test_witness_h6_complete_io_infinite_loop\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.61s",
+      "stderr_tail": "_ycpnhsbu\\case_5\\rustls-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.62s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>st_cve_ycpnhsbu\\cargo_target\\debug\\build\\rustls-codecert-harness/27c5e736dc8bd2ca\\out\\bug_injection_witnesses-27c5e736dc8bd2ca.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "M1",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 10.394,
+      "matched_tokens": [
+        "WITNESS_M1_AEAD_FRAGMENT_SEQ_EXHAUSTION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M1_AEAD_FRAGMENT_SEQ_EXHAUSTION']",
+      "stdout_tail": "le to display a backtrace\n\nthread 'test_witness_m1_aead_fragment_seq_exhaustion' (28340) panicked at tests\\bug_injection_witnesses.rs:46:13:\nWITNESS_M1_AEAD_FRAGMENT_SEQ_EXHAUSTION: over-limit fragmented write succeeded without EncryptError\n\n\nfailures:\n    test_witness_m1_aead_fragment_seq_exhaustion\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s",
+      "stderr_tail": "_ycpnhsbu\\case_6\\rustls-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.32s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>st_cve_ycpnhsbu\\cargo_target\\debug\\build\\rustls-codecert-harness/271528f7dc410974\\out\\bug_injection_witnesses-271528f7dc410974.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "M2",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 9.312,
+      "matched_tokens": [
+        "WITNESS_M2_POST_HRR_TLS12_CIPHER_DOWNGRADE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M2_POST_HRR_TLS12_CIPHER_DOWNGRADE']",
+      "stdout_tail": " tests\\bug_injection_witnesses.rs:46:13:\nassertion `left == right` failed: WITNESS_M2_POST_HRR_TLS12_CIPHER_DOWNGRADE: server did not reject post-HRR TLS 1.2 downgrade\n  left: None\n right: Some(PeerIncompatible(Tls12NotOfferedOrEnabled))\n\n\nfailures:\n    test_witness_m2_post_hrr_tls12_cipher_downgrade\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s",
+      "stderr_tail": "rning: `rustls` (lib) generated 1 warning\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.40s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>st_cve_ycpnhsbu\\cargo_target\\debug\\build\\rustls-codecert-harness/ccd70018debd36b7\\out\\bug_injection_witnesses-ccd70018debd36b7.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    },
+    {
+      "case_id": "M3",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 9.547,
+      "matched_tokens": [
+        "WITNESS_M3_PROTECTED_CCS_AND_NONFIRST_PSK"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_M3_PROTECTED_CCS_AND_NONFIRST_PSK']",
+      "stdout_tail": "t tests\\bug_injection_witnesses.rs:46:13:\nassertion `left == right` failed: WITNESS_M3_PROTECTED_CCS_AND_NONFIRST_PSK: protected ChangeCipherSpec was not rejected\n  left: None\n right: Some(PeerMisbehaved(IllegalMiddleboxChangeCipherSpec))\n\n\nfailures:\n    test_witness_m3_protected_ccs_and_nonfirst_psk\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s",
+      "stderr_tail": "_ycpnhsbu\\case_8\\rustls-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.53s\n     Running tests\\bug_injection_witnesses.rs (<TempDir>st_cve_ycpnhsbu\\cargo_target\\debug\\build\\rustls-codecert-harness/5a1684e519226966\\out\\bug_injection_witnesses-5a1684e519226966.exe)\nerror: test failed, to rerun pass `--test bug_injection_witnesses`"
+    }
+  ],
+  "generated_utc": "2026-12-20T11:42:41Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" width="900" height="412" role="img" aria-label="RustlsCodeCert v1.0.0: Real-Code Formal Verification and BugInjection Suite for rustls/rustls v/0.23.49">
+  <defs>
+    <linearGradient id="rc-d-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4DA3FF"/>
+      <stop offset="33%" stop-color="#F28B82"/>
+      <stop offset="66%" stop-color="#FDD663"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="rc-d-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F141D"/>
+      <stop offset="100%" stop-color="#151D2B"/>
+    </linearGradient>
+    <clipPath id="rc-d-clip">
+      <rect x="2" y="2" width="896" height="408" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#rc-d-clip)">
+    <rect x="2" y="2" width="896" height="408" rx="18" fill="url(#rc-d-bg)" stroke="#293548" stroke-width="1.5"/>
+    <rect x="2" y="2" width="896" height="5" fill="url(#rc-d-top)"/>
+    <text x="34" y="54" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="36" font-weight="700" fill="#F1F5F9">RustlsCodeCert</text>
+    <rect x="330" y="29" width="84" height="28" rx="14" fill="#1A2B45" stroke="#2D4A73" stroke-width="1"/>
+    <text x="372" y="48" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#8AB4F8">v1.0.0</text>
+    <rect x="426" y="29" width="166" height="28" rx="14" fill="#133326" stroke="#1F5940" stroke-width="1"/>
+    <text x="509" y="48" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#6EE7B7">Pure-Init · 0 B GPU</text>
+    <rect x="604" y="29" width="180" height="28" rx="14" fill="#2A1C4A" stroke="#4C3285" stroke-width="1"/>
+    <text x="694" y="48" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C4B5FD">RFC 9846 · 5 Pillars</text>
+    <text x="34" y="88" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="16" font-weight="500" fill="#C2C9D6">Real-Code Formal Verification &amp; BugInjection Suite for rustls/rustls v/0.23.49 (ConstellationCore Consumer)</text>
+
+    <g transform="translate(34,116)">
+      <rect width="406" height="120" rx="14" fill="#182233" stroke="#2B394F" stroke-width="1.2"/>
+      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#8AB4F8">PALOMAR 5-KERNEL LEAN 4.37.0</text>
+      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="28" font-weight="700" fill="#F8FAFC">5 / 5 Kernels · 40 Thms</text>
+      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#C2C9D6">0 choice on 40 core Proofs · 10/10 neg fail</text>
+    </g>
+
+    <g transform="translate(460,116)">
+      <rect width="406" height="120" rx="14" fill="#182233" stroke="#2B394F" stroke-width="1.2"/>
+      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#6EE7B7">BUGINJECTION + CVE-REINTRO</text>
+      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="28" font-weight="700" fill="#F8FAFC">9 / 9 Proved &amp; Caught</text>
+      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#C2C9D6">6 Historical GHSAs + 3 Mutants · TempDir clean</text>
+    </g>
+
+    <g transform="translate(34,252)">
+      <rect width="406" height="120" rx="14" fill="#182233" stroke="#2B394F" stroke-width="1.2"/>
+      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#C4B5FD">PURE-RUST HARNESS + GOLDEN PARITY</text>
+      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="28" font-weight="700" fill="#F8FAFC">64 Vectors · 0 Unsafe</text>
+      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#C2C9D6">13/13 offline tests · 0 aws-lc-sys · 0 live CVEs</text>
+    </g>
+
+    <g transform="translate(460,252)">
+      <rect width="406" height="120" rx="14" fill="#182233" stroke="#2B394F" stroke-width="1.2"/>
+      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#FCA5A5">ANTI-GOODHART DUAL TCB BOUNDARY</text>
+      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="28" font-weight="700" fill="#F8FAFC">0.62% (34 / 5,505 LOC)</text>
+      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#C2C9D6">2,690 B packet · 0.48% of 7,143 full-repo LOC</text>
+    </g>
+  </g>
+</svg>

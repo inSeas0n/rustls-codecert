@@ -1,0 +1,63 @@
+name: RustlsCodeCert Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  HIPPO_TELEMETRY: "0"
+  CONNECTOME_DISABLE_LEDGER: "1"
+  ELAN_NO_UPDATE: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify SHA256SUMS.txt and LF endings
+        run: |
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Shallow-clone pinned rustls/rustls v/0.23.49 (read-only)
+        run: |
+          mkdir -p third_party
+          git clone --depth 1 --branch v/0.23.49 https://github.com/rustls/rustls.git third_party/rustls
+          test "$(git -C third_party/rustls rev-parse HEAD)" = "b2228364e2f5165f81be82d9d1e8f871a22cf190"
+
+      - name: Install elan and Lean 4.37.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/elan-lang/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Pure-Init Lean 4.37.0 tower, Challenge, VerifyAxioms & negative controls
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean
+          git -C .. diff --exit-code artifacts/golden_vectors.json
+          for f in neg/neg_*.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$f"; then
+              echo "Negative control $f unexpectedly passed!"
+              exit 1
+            fi
+          done
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run offline pure-Rust harness, Dual TCB audit & isolated 9/9 CVE-reintro
+        run: |
+          cargo test --manifest-path harness/Cargo.toml --locked
+          python3 -m pip install --quiet pytest
+          python3 scripts/trust_audit.py boundary . --max-unverified-ratio 0.05
+          python3 scripts/trust_audit.py self-test . --json
+          python3 scripts/trust_audit.py cve-reintro . --spec artifacts/cve_reintro_spec.json --timeout 240
+          python3 -m pytest tests/test_rustls_codecert.py -v

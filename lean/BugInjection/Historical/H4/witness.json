@@ -1,0 +1,25 @@
+{
+  "bug_id": "H4",
+  "category": "Historical",
+  "title": "BrotliDecompressor::decompress uses non-strict BrotliState allowing 2^30 (1 GiB) pre-auth windows",
+  "advisory_id": "GHSA-h2v8-394m-p7vv",
+  "upstream_commit": "1aa987af37",
+  "source_location": "rustls/src/compress.rs:216-222",
+  "rust_target_files": [
+    "rustls/src/compress.rs"
+  ],
+  "spec_predicate": "S4_PreAuthBrotliBoundsSound",
+  "disproof_theorem": "BugInjection.Historical.H4.disproof",
+  "nonvacuity_theorem": "BugInjection.Historical.H4.nonvacuous",
+  "witness_token": "WITNESS_H4_BROTLI_PREAUTH_WINDOW_1GIB",
+  "rust_test": "test_witness_h4_brotli_preauth_window_1gib",
+  "witness": {
+    "lgwin": 30,
+    "out_len": 65536,
+    "wire_bytes_hex": "11de"
+  },
+  "expected_behavior": "BrotliState::new_strict rejects RFC 7932 large-window headers (lgwin > 24) pre-authentication",
+  "mutant_behavior": "BrotliState::new enables large_window = true and accepts lgwin = 30 streams",
+  "patch": "patches/historical/h4_revert_1aa987af37_brotli_window_cap.diff",
+  "patch_sha256": "b4d86065ccfc784b0d77dd81e29b09ba77dc825e012e4921f9074962e260736e"
+}

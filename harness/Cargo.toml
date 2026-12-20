@@ -1,0 +1,11 @@
+[package]
+name = "rustls-codecert-harness"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+rustls = { path = "../third_party/rustls/rustls", default-features = false, features = ["std", "brotli", "zlib", "custom-provider", "tls12"] }
+
+[dev-dependencies]
+serde_json = "1.0"

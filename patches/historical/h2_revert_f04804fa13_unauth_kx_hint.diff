@@ -1,0 +1,16 @@
+diff --git a/rustls/src/client/tls13.rs b/rustls/src/client/tls13.rs
+--- a/rustls/src/client/tls13.rs
++++ b/rustls/src/client/tls13.rs
+@@ -217,6 +217,12 @@
+             None => EchStatus::Rejected,
+         };
+     }
++
++    // H2 historical bug (GHSA-w44r-93j7-qv28): cache kx_hint before server authentication
++    config
++        .resumption
++        .store
++        .set_kx_hint(server_name.clone(), their_key_share.group);
+ 
+     // If we change keying when a subsequent handshake message is being joined,
+     // the two halves will have different record layer protections.  Disallow this.

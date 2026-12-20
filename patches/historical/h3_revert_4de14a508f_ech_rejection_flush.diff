@@ -1,0 +1,20 @@
+diff --git a/rustls/src/client/tls13.rs b/rustls/src/client/tls13.rs
+--- a/rustls/src/client/tls13.rs
++++ b/rustls/src/client/tls13.rs
+@@ -1537,12 +1537,13 @@
+         // did not accept our ECH offer. This must happen before the connection is made available
+         // for application data, since the server has only been authenticated for the ECH config's
+         // `public_name`.
++        // H3 historical bug (GHSA-vp88-798v-h67f): flush app data before rejecting ECH
++        cx.common
++            .start_traffic(&mut cx.sendable_plaintext);
++
+         if cx.data.ech_status == EchStatus::Rejected {
+             return Err(ech::fatal_alert_required(st.ech_retry_configs, cx.common));
+         }
+-
+-        cx.common
+-            .start_traffic(&mut cx.sendable_plaintext);
+ 
+         let st = ExpectTraffic {
+             config: st.config.clone(),

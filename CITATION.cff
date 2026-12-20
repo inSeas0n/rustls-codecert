@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use RustlsCodeCert or its BugInjection disproof suite, please cite it as below."
+title: "RustlsCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for rustls/rustls (v/0.23.49, RFC 9846 TLS 1.3)"
+version: "1.0.0"
+date-released: "2026-12-20"
+license: "MIT"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "rustls"
+  - "TLS 1.3"
+  - "RFC 9846"
+  - "Rust"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib) real-code formal verification of rustls/rustls v/0.23.49
+  (commit b2228364e2f5165f81be82d9d1e8f871a22cf190, Apache-2.0 OR ISC OR MIT) RFC 9846 TLS 1.3
+  state machine and record security. First real-code consumer of bit-exact vendored
+  ConstellationCoreSingle.lean (v1.0.0 997e9c0, SHA-256 b17074225f7f...), shipping 47 positive
+  Lean modules (46 project-owned + 1 vendored; 107/107 Lake jobs; 53 audited public theorems with
+  0 Classical.choice on all 40 core Proofs.*; 40 curated headline theorems in lean/Challenge.lean),
+  10/10 failing negative controls, an executable Lean-to-Rust golden-vector differential bridge
+  (64/64 vectors verified live offline by a #![forbid(unsafe_code)] pure-Rust harness with zero
+  aws-lc-sys/NASM, 13/13 tests pass), 9/9 isolated TempDir CVE-reintroduction checks (6 Historical
+  GHSAs/CVEs H1-H6 + 3 Mutants M1-M3, 9/9 PASS_BUG_CAUGHT), Anti-Goodhart Dual TCB accounting
+  (project-owned Tier-1 0.6176% = 34 / 5,505 LOC; combined Tier-1 + 256 LOC Tier-2 = 5.2679%
+  project-owned; full 5-strata repo = 7,143 LOC incl. 1,638 LOC vendored ConstellationCoreSingle),
+  a defensive live audit of unbuffered.rs, compress.rs (zlib-rs), and quic.rs (0 unpatched
+  exploitable defects), and 5/5-kernel Palomar paranoid replay. Independent research by Jordan D.
+  Endres with AI assistance from Gemini 4 Neon xHigh; not affiliated with, endorsed by, sponsored
+  by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature /
+  Nature Portfolio.

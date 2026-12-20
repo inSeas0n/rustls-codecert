@@ -1,0 +1,16 @@
+diff --git a/rustls/src/msgs/deframer/handshake.rs b/rustls/src/msgs/deframer/handshake.rs
+--- a/rustls/src/msgs/deframer/handshake.rs
++++ b/rustls/src/msgs/deframer/handshake.rs
+@@ -93,10 +93,8 @@
+ 
+     /// We are "aligned" if there are no pending handshake messages, complete or partial.
+     pub(crate) fn is_aligned(&self) -> bool {
+-        // If we have any handshake spans, either:
+-        // - it is a full pending handshake message, or
+-        // - it is not, which means it's a partial fragment
+-        !self.is_active()
++        // H1 historical bug (GHSA-2mjx-qc3c-rqvc): treats complete queued spans as aligned
++        self.spans.iter().all(|span| span.is_complete())
+     }
+ 
+     /// Iterate over the complete messages.

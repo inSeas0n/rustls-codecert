@@ -1,0 +1,27 @@
+{
+  "bug_id": "M3",
+  "category": "Mutants",
+  "title": "Protected TLS 1.3 ChangeCipherSpec rejection and first-PSK 0-RTT early-data guard omitted",
+  "advisory_id": "commit:fce9c85c15+5ed42b323d",
+  "upstream_commit": "fce9c85c15+5ed42b323d",
+  "source_location": "rustls/src/msgs/message/inbound.rs:77-79,rustls/src/server/tls13.rs:676",
+  "rust_target_files": [
+    "rustls/src/conn.rs",
+    "rustls/src/msgs/message/inbound.rs",
+    "rustls/src/server/tls13.rs"
+  ],
+  "spec_predicate": "S9_ProtectedCcsAndFirstPskSound",
+  "disproof_theorem": "BugInjection.Mutants.M3.disproof",
+  "nonvacuity_theorem": "BugInjection.Mutants.M3.nonvacuous",
+  "witness_token": "WITNESS_M3_PROTECTED_CCS_AND_NONFIRST_PSK",
+  "rust_test": "test_witness_m3_protected_ccs_and_nonfirst_psk",
+  "witness": {
+    "enc_level": 1,
+    "inner_content_type": 20,
+    "psk_index": 1
+  },
+  "expected_behavior": "Encrypted inner CCS aborts with IllegalMiddleboxChangeCipherSpec and 0-RTT requires psk_index == 0",
+  "mutant_behavior": "Removing inbound.rs:77-79 accepts encrypted inner CCS and removing psk_index == 0 permits non-first-PSK 0-RTT",
+  "patch": "patches/mutants/m3_drop_fce9c85c15_protected_ccs_psk.diff",
+  "patch_sha256": "939d3344520b14770c4ad343dd7bb825ee7131af4c3970bc1a382fb28009ad3a"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "constellation-core-pin-v1",
+  "source_repo": "https://github.com/inSeas0n/constellation-core",
+  "version": "1.0.0",
+  "commit": "997e9c0",
+  "license": "MIT",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "vendored_path": "lean/Vendor/ConstellationCoreSingle.lean",
+  "sha256": "b17074225f7f1801c95fa673a6e5383490ef1e4df7ee68d5443efc2cff6737d0",
+  "loc_total_lines": 1984,
+  "axioms_ceiling": [
+    "propext",
+    "Quot.sound"
+  ],
+  "zero_classical_choice": true,
+  "local_edits": 0,
+  "reused_symbols": [
+    "ConstellationCore.Protocol.TransSys",
+    "ConstellationCore.Protocol.Reachable",
+    "ConstellationCore.Protocol.InvPreserved",
+    "ConstellationCore.Protocol.inv_holds_all_reachable",
+    "ConstellationCore.Protocol.EpochMono",
+    "ConstellationCore.Protocol.ReachableFrom",
+    "ConstellationCore.Protocol.epoch_mono_reachable",
+    "ConstellationCore.Protocol.epoch_no_rollback",
+    "ConstellationCore.CryptoPrim.POW64",
+    "ConstellationCore.CryptoPrim.addNoOverflowU64",
+    "ConstellationCore.CryptoPrim.addNoOverflowU64_sound",
+    "ConstellationCore.CertComb.checkAll",
+    "ConstellationCore.CertComb.checkAll_sound"
+  ]
+}
